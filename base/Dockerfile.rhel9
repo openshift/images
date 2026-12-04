@@ -13,6 +13,7 @@ RUN INSTALL_PKGS=" \
       python-unversioned-command util-linux dbus systemd subscription-manager" && \
     echo 'skip_missing_names_on_install=0' >> /etc/yum.conf && \
     dnf install -y --nodocs --setopt=install_weak_deps=False ${INSTALL_PKGS} && \
+    ( test -d /usr/share/zoneinfo || dnf reinstall -y --nodocs tzdata || dnf install -y --nodocs tzdata ) && \
     dnf clean all && rm -rf /var/cache/*
 
 # OKD-specific changes
